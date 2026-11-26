@@ -16,7 +16,22 @@ Say "more" or "details" any time to get the full version. Asking to explain, rev
 
 ## Install
 
-In Claude Code:
+### From your terminal
+
+```sh
+claude plugin marketplace add jasoncronje/please-stfu
+claude plugin install please-stfu@please-stfu
+```
+
+Then turn the style on in `~/.claude/settings.json`:
+
+```json
+"outputStyle": "please-stfu:Please STFU"
+```
+
+### Inside Claude Code
+
+Type these in the chat prompt:
 
 ```
 /plugin marketplace add jasoncronje/please-stfu
@@ -24,7 +39,9 @@ In Claude Code:
 /output-style please-stfu:Please STFU
 ```
 
-Plugin styles get the plugin name as a prefix. Or set `"outputStyle": "please-stfu:Please STFU"` in `~/.claude/settings.json`.
+If you add the marketplace from the `/plugin` menu instead, type only `jasoncronje/please-stfu` in the "Marketplace source" box.
+
+Plugin styles get the plugin name as a prefix, so the style is `please-stfu:Please STFU`. It applies from your next session.
 
 ## Make it yours
 
