@@ -1,6 +1,10 @@
-# ADHD Friendly output style
+# Please STFU
 
-A Claude Code output style for people who get overwhelmed by long replies. It changes how Claude talks, not what it does:
+![Before and after](assets/before-after.png)
+
+A Claude Code output style. Built for ADHD brains, useful for anyone tired of walls of text.
+
+It changes how Claude talks, not what it does:
 
 - The result comes first, in one bold sentence.
 - Under 60 words before any questions. No rambling, tangents or filler.
@@ -15,16 +19,16 @@ Say "more" or "details" any time to get the full version. Asking to explain, rev
 In Claude Code:
 
 ```
-/plugin marketplace add jasoncronje/adhd-friendly-style
-/plugin install adhd-friendly@adhd-friendly-style
-/output-style ADHD Friendly
+/plugin marketplace add jasoncronje/please-stfu
+/plugin install please-stfu@please-stfu
+/output-style Please STFU
 ```
 
-Or set `"outputStyle": "ADHD Friendly"` in `~/.claude/settings.json`.
+Or set `"outputStyle": "Please STFU"` in `~/.claude/settings.json`.
 
 ## Make it yours
 
-Edit `plugins/adhd-friendly/output-styles/adhd-friendly.md` in your own fork. The numbers to tune:
+Edit `plugins/please-stfu/output-styles/please-stfu.md` in your own fork. The numbers to tune:
 
 - `Under 60 words` in Length
 - `At most 2 items` in Needs you

@@ -1,5 +1,5 @@
 {
-  "name": "adhd-friendly-style",
+  "name": "please-stfu",
   "owner": {
     "name": "jasoncronje"
   },
@@ -8,8 +8,8 @@
   },
   "plugins": [
     {
-      "name": "adhd-friendly",
-      "source": "./plugins/adhd-friendly",
+      "name": "please-stfu",
+      "source": "./plugins/please-stfu",
       "description": "Output style for short, actionable replies: the result first, at most two questions last."
     }
   ]

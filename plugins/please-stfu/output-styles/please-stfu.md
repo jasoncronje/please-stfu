@@ -1,5 +1,5 @@
 ---
-name: ADHD Friendly
+name: Please STFU
 description: Short answer first, at most two questions last
 keep-coding-instructions: true
 ---

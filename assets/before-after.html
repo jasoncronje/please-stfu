@@ -1,0 +1,109 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Before and After</title>
+<style>
+  :root {
+    --bg: #0e0f13;
+    --card: #17191f;
+    --line: #2a2d36;
+    --muted: #7d8290;
+    --text: #e8e9ee;
+    --dim: #9a9fac;
+    --accent: #f5b544;
+    --good: #6fd39a;
+    --bad: #e2706a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; background: var(--bg); overflow: hidden; }
+  body {
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+    color: var(--text);
+    padding: 44px 56px 0;
+    position: relative;
+  }
+  header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 28px; }
+  h1 { font-size: 46px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.05; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .sub { color: var(--muted); font-size: 17px; margin-top: 10px; }
+  .install {
+    font-family: "SF Mono", Menlo, monospace; font-size: 14px; color: var(--dim);
+    border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; background: var(--card);
+  }
+  .install b { color: var(--accent); font-weight: 500; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    height: 430px; position: relative; overflow: hidden;
+  }
+  .bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px; border-bottom: 1px solid var(--line);
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 650;
+  }
+  .before .bar span:first-child { color: var(--bad); }
+  .after .bar span:first-child { color: var(--good); }
+  .count { color: var(--muted); letter-spacing: 0.02em; text-transform: none; font-weight: 500; }
+  .body { padding: 20px 22px; font-size: 15.5px; line-height: 1.6; }
+  .before .body { color: var(--dim); }
+  .before .body p + p { margin-top: 10px; }
+  .before::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 170px;
+    background: linear-gradient(to bottom, rgba(23,25,31,0), var(--card) 85%);
+  }
+  .after { border-color: #3a3f2c; box-shadow: 0 0 0 1px rgba(245,181,68,0.18), 0 24px 60px rgba(0,0,0,0.45); }
+  .after .body { font-size: 17px; line-height: 1.55; }
+  .result { font-weight: 700; font-size: 19px; line-height: 1.4; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0 16px; }
+  h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+  ol { padding-left: 22px; }
+  .label { font-weight: 700; }
+  .pick { color: var(--dim); margin-top: 6px; list-style: none; position: relative; padding-left: 16px; }
+  .pick::before { content: "–"; position: absolute; left: 0; color: var(--muted); }
+  .pick b { color: var(--accent); font-weight: 600; }
+  .tags { position: absolute; left: 22px; right: 22px; bottom: 20px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { font-size: 12.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Replies you can <em>actually read.</em></h1>
+      <div class="sub">Please STFU · an output style for Claude Code</div>
+    </div>
+    <div class="install"><b>/plugin</b> marketplace add jasoncronje/please-stfu</div>
+  </header>
+
+  <div class="cols">
+    <section class="card before">
+      <div class="bar"><span>Before</span><span class="count">161 words</span></div>
+      <div class="body">
+        <p>Great question! I took a close look at the authentication flow to understand what was going on. After investigating, I found that the session handling logic in the middleware was configured with a relatively short expiry window. Specifically, the token lifetime was set to 3600 seconds, which equals one hour. This is a fairly common default, but it can lead to a frustrating experience for users who expect to stay logged in.</p>
+        <p>To address this, I updated the configuration so that sessions now persist for 30 days. I also reviewed the refresh logic to confirm it handles the longer window correctly. Interestingly, refresh tokens are still set to expire after 7 days, which you may or may not want to change depending on your security requirements.</p>
+        <p>Additionally, I ran the full test suite, and I'm happy to report that all 142 tests are passing. I then committed the changes and pushed them. Let me know if you'd like any further adjustments!</p>
+      </div>
+    </section>
+
+    <section class="card after">
+      <div class="bar"><span>After</span><span class="count">43 words</span></div>
+      <div class="body">
+        <div class="result">Login bug fixed: sessions now last 30 days instead of 1&nbsp;hour.</div>
+        <hr>
+        <h2>Needs you</h2>
+        <ol>
+          <li><span class="label">Refresh tokens:</span> they still expire after 7 days, so users get logged out then. Match them to 30?
+            <div class="pick">Pick: <b>yes</b>, because otherwise the fix stops at day 7.</div>
+          </li>
+        </ol>
+      </div>
+      <div class="tags">
+        <span class="tag">Result first</span>
+        <span class="tag">Under 60 words</span>
+        <span class="tag">Risks never cut</span>
+        <span class="tag">≤ 2 questions, each with a pick</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
