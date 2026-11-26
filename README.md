@@ -21,10 +21,10 @@ In Claude Code:
 ```
 /plugin marketplace add jasoncronje/please-stfu
 /plugin install please-stfu@please-stfu
-/output-style Please STFU
+/output-style please-stfu:Please STFU
 ```
 
-Or set `"outputStyle": "Please STFU"` in `~/.claude/settings.json`.
+Plugin styles get the plugin name as a prefix. Or set `"outputStyle": "please-stfu:Please STFU"` in `~/.claude/settings.json`.
 
 ## Make it yours
 
