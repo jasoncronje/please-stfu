@@ -1,0 +1,7 @@
+{
+  "name": "adhd-friendly",
+  "version": "1.0.0",
+  "description": "Output style for short, actionable replies: the result first, at most two questions last.",
+  "author": { "name": "jasoncronje" },
+  "license": "MIT"
+}

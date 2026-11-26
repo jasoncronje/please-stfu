@@ -1,0 +1,16 @@
+{
+  "name": "adhd-friendly-style",
+  "owner": {
+    "name": "jasoncronje"
+  },
+  "metadata": {
+    "description": "An output style for short, actionable replies."
+  },
+  "plugins": [
+    {
+      "name": "adhd-friendly",
+      "source": "./plugins/adhd-friendly",
+      "description": "Output style for short, actionable replies: the result first, at most two questions last."
+    }
+  ]
+}
