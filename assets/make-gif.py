@@ -1,9 +1,8 @@
-import math, os, random, shutil, subprocess, sys
+import math, os, random, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 OUT = sys.argv[1]
-FR = os.path.join(os.path.dirname(OUT), "frames")
-shutil.rmtree(FR, ignore_errors=True); os.makedirs(FR)
+TMP = tempfile.mkdtemp(); FR = os.path.join(TMP, "frames"); os.makedirs(FR)
 
 W, H, FPS = 960, 560, 15
 BG = (13, 14, 17); TERM = (24, 24, 27); BORDER = (48, 48, 54)
@@ -240,9 +239,10 @@ for k in range(45):
 
 for k, f in enumerate(frames):
     f.save(os.path.join(FR, f"{k:04d}.png"))
-pal = os.path.join(os.path.dirname(OUT), "pal.png")
+pal = os.path.join(TMP, "pal.png")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{FR}/%04d.png",
                 "-vf", "palettegen=max_colors=128:stats_mode=full", pal], check=True)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{FR}/%04d.png", "-i", pal,
                 "-lavfi", "paletteuse=dither=sierra2_4a", "-loop", "0", OUT], check=True)
 print(len(frames), "frames", os.path.getsize(OUT) // 1024, "KB")
+shutil.rmtree(TMP)
