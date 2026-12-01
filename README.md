@@ -16,7 +16,18 @@ Say "more" or "details" any time to get the full version. Asking to explain, rev
 
 ## Install
 
-### From your terminal
+### Ask your agent (easiest)
+
+Paste this into Claude Code:
+
+```
+Install the Please STFU output style and make it my default. Run:
+claude plugin marketplace add jasoncronje/please-stfu
+claude plugin install please-stfu@please-stfu
+Then set "outputStyle": "please-stfu:Please STFU" in ~/.claude/settings.json, keeping every other setting as it is. Tell me when it's done and that it applies from my next session.
+```
+
+### Manual: from your terminal
 
 ```sh
 claude plugin marketplace add jasoncronje/please-stfu
@@ -29,7 +40,7 @@ Then turn the style on in `~/.claude/settings.json`:
 "outputStyle": "please-stfu:Please STFU"
 ```
 
-### Inside Claude Code
+### Manual: inside Claude Code
 
 Type these in the chat prompt:
 
