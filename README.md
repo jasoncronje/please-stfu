@@ -1,6 +1,6 @@
 # Please STFU
 
-![Before and after](assets/before-after.png)
+![Claude yapping, then STFU, then the short answer](assets/stfu.gif)
 
 A Claude Code output style. Built for ADHD brains, useful for anyone tired of walls of text.
 
